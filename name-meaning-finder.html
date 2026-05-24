@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Name Meaning Finder</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    radial-gradient(circle at top left,#8b5cf6 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#06b6d4 0%,transparent 30%),
+    linear-gradient(135deg,#0f172a,#111827,#020617);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow-x:hidden;
+}
+
+.container{
+    width:100%;
+    max-width:480px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:28px;
+    padding:35px 28px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    position:relative;
+    overflow:hidden;
+}
+
+.glow{
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:#7c3aed;
+    filter:blur(90px);
+    opacity:0.4;
+    top:-80px;
+    right:-80px;
+}
+
+.logo{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+    color:white;
+    margin-bottom:18px;
+    box-shadow:0 0 25px rgba(139,92,246,0.6);
+}
+
+h1{
+    text-align:center;
+    color:white;
+    font-size:2rem;
+    margin-bottom:8px;
+    font-weight:700;
+}
+
+.subtitle{
+    text-align:center;
+    color:#cbd5e1;
+    font-size:0.95rem;
+    margin-bottom:28px;
+}
+
+.input-box{
+    position:relative;
+    margin-bottom:22px;
+}
+
+input{
+    width:100%;
+    padding:18px 20px;
+    border:none;
+    outline:none;
+    border-radius:16px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    font-size:1rem;
+    border:1px solid rgba(255,255,255,0.15);
+    transition:0.3s;
+}
+
+input::placeholder{
+    color:#cbd5e1;
+}
+
+input:focus{
+    border-color:#8b5cf6;
+    box-shadow:0 0 15px rgba(139,92,246,0.4);
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 10px 25px rgba(124,58,237,0.35);
+}
+
+button:hover{
+    transform:translateY(-2px) scale(1.01);
+}
+
+.result{
+    margin-top:28px;
+    display:none;
+    animation:fade 0.5s ease;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:16px;
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+.card h2{
+    color:#fff;
+    font-size:1.1rem;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#dbeafe;
+    line-height:1.7;
+    font-size:0.95rem;
+}
+
+.highlight{
+    color:#06b6d4;
+    font-weight:600;
+}
+
+.footer{
+    text-align:center;
+    margin-top:18px;
+    color:#94a3b8;
+    font-size:0.8rem;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:500px){
+    .container{
+        padding:28px 20px;
+    }
+
+    h1{
+        font-size:1.7rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="glow"></div>
+
+<div class="logo">✨</div>
+
+<h1>Name Meaning Finder</h1>
+<p class="subtitle">
+Enter your name and discover meaning, personality & vibe
+</p>
+
+<div class="input-box">
+<input type="text" id="nameInput" placeholder="Enter Your Name">
+</div>
+
+<button onclick="findMeaning()">Find Meaning</button>
+
+<div class="result" id="result">
+
+<div class="card">
+<h2>📖 Name Meaning</h2>
+<p id="meaningText"></p>
+</div>
+
+<div class="card">
+<h2>🌟 Personality</h2>
+<p id="personalityText"></p>
+</div>
+
+<div class="card">
+<h2>💫 Lucky Vibes</h2>
+<p id="vibeText"></p>
+</div>
+
+</div>
+
+<div class="footer">
+Modern Premium Name Finder Tool
+</div>
+
+</div>
+
+<script>
+
+const meanings = {
+    A: "Leader, ambitious and confident personality.",
+    B: "Creative thinker with emotional intelligence.",
+    C: "Friendly, charming and highly social.",
+    D: "Strong minded, disciplined and practical.",
+    E: "Energetic, smart and adventurous spirit.",
+    F: "Loyal, caring and family-oriented person.",
+    G: "Intelligent and spiritually deep thinker.",
+    H: "Hardworking and highly determined soul.",
+    I: "Sensitive, artistic and imaginative.",
+    J: "Natural leader with positive energy.",
+    K: "Bold personality with big dreams.",
+    L: "Calm, lovable and emotionally balanced.",
+    M: "Focused, responsible and intelligent.",
+    N: "Creative and highly independent thinker.",
+    O: "Kind-hearted and naturally lucky.",
+    P: "Powerful mindset with leadership skills.",
+    Q: "Unique personality with rare creativity.",
+    R: "Passionate, emotional and inspiring.",
+    S: "Smart, attractive and energetic nature.",
+    T: "Honest, strong and goal oriented.",
+    U: "Peaceful and spiritually connected.",
+    V: "Luxury lover with confident aura.",
+    W: "Wise, calm and trustworthy person.",
+    X: "Mysterious and highly creative mind.",
+    Y: "Dreamer with strong emotional strength.",
+    Z: "Fearless, unique and powerful personality."
+};
+
+const personalities = [
+    "You attract positive energy and people naturally trust you.",
+    "You have strong leadership qualities and a creative mindset.",
+    "Your personality is charming, emotional and inspiring.",
+    "You are hardworking and always focused on success.",
+    "You are intelligent and have a futuristic mindset.",
+    "You spread happiness and positivity everywhere.",
+    "You are bold, ambitious and never give up easily."
+];
+
+const vibes = [
+    "Lucky Color: Purple 💜",
+    "Lucky Color: Sky Blue 💙",
+    "Lucky Color: Gold ✨",
+    "Lucky Color: Emerald Green 💚",
+    "Lucky Color: Black 🖤",
+    "Lucky Color: Silver 🤍",
+    "Lucky Color: Royal Red ❤️"
+];
+
+function findMeaning(){
+
+    const name = document.getElementById("nameInput").value.trim();
+
+    if(name === ""){
+        alert("Please enter your name");
+        return;
+    }
+
+    const firstLetter = name.charAt(0).toUpperCase();
+
+    const meaning =
+        meanings[firstLetter] ||
+        "This name carries a unique and powerful energy.";
+
+    const randomPersonality =
+        personalities[Math.floor(Math.random()*personalities.length)];
+
+    const randomVibe =
+        vibes[Math.floor(Math.random()*vibes.length)];
+
+    document.getElementById("meaningText").innerHTML =
+        `<span class="highlight">${name}</span> means: ${meaning}`;
+
+    document.getElementById("personalityText").innerHTML =
+        randomPersonality;
+
+    document.getElementById("vibeText").innerHTML =
+        randomVibe;
+
+    document.getElementById("result").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
+<script async="async" data-cfasync="false" src="https://pl29542203.effectivecpmnetwork.com/ae47839479a88d47a4ce6cee1be97323/invoke.js"></script>
+<div id="container-ae47839479a88d47a4ce6cee1be97323"></div>
